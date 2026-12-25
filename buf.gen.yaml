@@ -2,6 +2,9 @@
 version: v2
 managed:
   enabled: true
+  disable:
+    # googleapis already ships Go packages (google.golang.org/genproto), don't rewrite them
+    - module: buf.build/googleapis/googleapis
   override:
     - file_option: go_package_prefix
       value: app/gen # "app" is the module name in go.mod
