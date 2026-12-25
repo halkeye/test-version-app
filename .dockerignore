@@ -1,0 +1,8 @@
+# Do not add .git: the build needs it for version info.
+.env
+.env.*
+*.exe
+*.test
+*.out
+go.work
+go.work.sum
