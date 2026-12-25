@@ -46,6 +46,8 @@ func main() {
 	versionv1connect.RegisterVersionServiceHandler(server, versionServer)
 	mux := http.NewServeMux()
 	connecthttp.Mount(mux, server)
+	// {$} matches only the root path, so other unknown paths still 404.
+	mux.Handle("GET /{$}", http.RedirectHandler("https://github.com/halkeye/test-version-app", http.StatusFound))
 	p := new(http.Protocols)
 	p.SetHTTP1(true)
 	// Use h2c so we can serve HTTP/2 without TLS.
